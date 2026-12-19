@@ -1,8 +1,8 @@
-// Початкові дані через POST власного API: node --env-file=.dev.vars seed.mjs <BASE> [препаратів] [продажів на препарат]
+// Початкові дані через POST власного API: node seed.mjs <BASE> [препаратів] [продажів на препарат]
 const [base, nMed = "300", perMed = "3"] = process.argv.slice(2);
 const FORMS = ["таблетки", "сироп", "мазь", "краплі"];
 const NAMES = ["Аспірин", "Парацетамол", "Ібупрофен", "Амоксицилін", "Лоратадин", "Омепразол", "Метформін", "Цетиризин"];
-const headers = { "content-type": "application/json", authorization: `Bearer ${process.env.ADMIN_TOKEN}` };
+const headers = { "content-type": "application/json", authorization: `Bearer ${process.env.ID_TOKEN}` };
 const post = async (path, body) => {
   const r = await fetch(base + path, { method: "POST", headers, body: JSON.stringify(body) });
   if (r.status !== 201) throw new Error(`${path}: ${r.status} ${await r.text()}`);
