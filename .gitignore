@@ -7,3 +7,4 @@ __pycache__/
 out.txt
 out.txt
 out*.txt
+.test-users.json
